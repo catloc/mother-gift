@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff5f2">
+  <meta name="description" content="Маленький цветочный подарок для самой любимой мамы.">
+  <title>Для самой любимой мамы 💗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <div class="petal-layer" id="petals" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Для мамы"><span class="brand-flower">✿</span> с любовью</a>
+    <button class="music-toggle" id="musicToggle" type="button" aria-pressed="false">
+      <span class="music-icon">♫</span><span id="musicLabel">Включить музыку</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="welcome screen active" id="welcome">
+      <div class="welcome-ornament">✧　❀　✧</div>
+      <p class="eyebrow">маленький сюрприз для тебя</p>
+      <h1>Для самой<br><em>любимой</em> мамы</h1>
+      <p class="welcome-copy">Я приготовила для тебя кое-что особенное.<br>Открой, пожалуйста, этот маленький подарок.</p>
+      <button class="primary-button" id="openGift" type="button">Открыть подарок <span>♡</span></button>
+      <div class="welcome-bottom">сделано с огромной любовью</div>
+      <span class="decor decor-left">✿</span><span class="decor decor-right">❀</span>
+    </section>
+
+    <section class="bouquet-screen screen" id="bouquetScreen" aria-label="Цветочный подарок">
+      <div class="section-heading">
+        <p class="eyebrow">тебе, мамочка</p>
+        <h2>Цветы, которые<br><em>никогда не завянут</em></h2>
+        <p>В каждом цветочке спрятано маленькое признание.<br>Нажми на них — и собери все пять посланий.</p>
+      </div>
+
+      <div class="bouquet-wrap">
+        <div class="glow"></div>
+        <svg class="bouquet" viewBox="0 0 640 610" role="img" aria-label="Пышный весенний букет из розовых, сиреневых и белых цветов">
+          <defs>
+            <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffaf4"/><stop offset="1" stop-color="#ead6cf"/></linearGradient>
+            <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c98591"/><stop offset="1" stop-color="#a95e78"/></linearGradient>
+            <radialGradient id="pink"><stop stop-color="#fff4f2"/><stop offset="1" stop-color="#e99cac"/></radialGradient>
+            <radialGradient id="peach"><stop stop-color="#fff7e9"/><stop offset="1" stop-color="#e9a98e"/></radialGradient>
+            <radialGradient id="lilac"><stop stop-color="#fff7ff"/><stop offset="1" stop-color="#c5a6d3"/></radialGradient>
+          </defs>
+          <ellipse cx="320" cy="555" rx="175" ry="22" fill="#b98c91" opacity=".12"/>
+          <!-- stems and foliage -->
+          <g class="leaves">
+            <path d="M315 455 Q210 330 155 290 Q220 285 270 355 Q250 265 190 220 Q270 230 303 340" fill="#9db99a"/>
+            <path d="M330 450 Q410 310 490 275 Q465 345 370 390 Q465 355 520 360 Q470 420 350 430" fill="#91ae91"/>
+            <path d="M295 460 Q260 330 275 245 Q315 300 315 390" fill="#b4c7a6"/>
+            <path d="M345 460 Q365 315 425 230 Q435 315 365 405" fill="#a5bd9e"/>
+            <path d="M300 420 Q205 390 170 330 Q245 340 300 420" fill="#789d82"/>
+            <path d="M355 420 Q455 385 485 330 Q410 345 355 420" fill="#789d82"/>
+            <path d="M285 365 Q235 300 235 255 Q285 290 300 355" fill="#c0cda9"/>
+          </g>
+          <!-- tiny flowers -->
+          <g class="tiny-flower">
+            <g transform="translate(178 300)"><circle r="8" fill="#f3d9a9"/><g fill="#fff8e9"><ellipse cy="-13" rx="7" ry="12"/><ellipse cy="13" rx="7" ry="12"/><ellipse cx="-13" rx="12" ry="7"/><ellipse cx="13" rx="12" ry="7"/></g><circle r="5" fill="#e9bd73"/></g>
+            <g transform="translate(470 286) scale(.8)"><circle r="8" fill="#f3d9a9"/><g fill="#fff8e9"><ellipse cy="-13" rx="7" ry="12"/><ellipse cy="13" rx="7" ry="12"/><ellipse cx="-13" rx="12" ry="7"/><ellipse cx="13" rx="12" ry="7"/></g><circle r="5" fill="#e9bd73"/></g>
+            <g transform="translate(235 230) scale(.65)"><circle r="8" fill="#f3d9a9"/><g fill="#fff8e9"><ellipse cy="-13" rx="7" ry="12"/><ellipse cy="13" rx="7" ry="12"/><ellipse cx="-13" rx="12" ry="7"/><ellipse cx="13" rx="12" ry="7"/></g><circle r="5" fill="#e9bd73"/></g>
+          </g>
+          <!-- flowers, each is a clickable group -->
+          <g class="flower-hit" data-note="0" tabindex="0" role="button" aria-label="Открыть послание: спасибо за заботу" transform="translate(245 205)">
+            <g class="flower-sway">
+              <g fill="url(#pink)" stroke="#d88c9d" stroke-width="1.5">
+                <ellipse cy="-31" rx="22" ry="37"/><ellipse cy="31" rx="22" ry="37"/>
+                <ellipse cx="-31" rx="37" ry="22"/><ellipse cx="31" rx="37" ry="22"/>
+                <ellipse cx="-22" cy="-22" rx="23" ry="34" transform="rotate(-45 -22 -22)"/>
+                <ellipse cx="22" cy="-22" rx="23" ry="34" transform="rotate(45 22 -22)"/>
+                <ellipse cx="-22" cy="22" rx="23" ry="34" transform="rotate(45 -22 22)"/>
+                <ellipse cx="22" cy="22" rx="23" ry="34" transform="rotate(-45 22 22)"/>
+              </g><circle r="17" fill="#e8b66d"/><circle r="9" fill="#f9e5a9"/>
+            </g>
+            <circle class="hit-area" r="63"/>
+          </g>
+          <g class="flower-hit" data-note="1" tabindex="0" role="button" aria-label="Открыть послание: ты делаешь мир прекраснее" transform="translate(385 185)">
+            <g class="flower-sway delay-one">
+              <g fill="url(#peach)" stroke="#d99a80" stroke-width="1.4">
+                <ellipse cy="-27" rx="19" ry="33"/><ellipse cy="27" rx="19" ry="33"/><ellipse cx="-27" rx="33" ry="19"/><ellipse cx="27" rx="33" ry="19"/>
+                <ellipse cx="-19" cy="-19" rx="21" ry="30" transform="rotate(-45 -19 -19)"/><ellipse cx="19" cy="-19" rx="21" ry="30" transform="rotate(45 19 -19)"/><ellipse cx="-19" cy="19" rx="21" ry="30" transform="rotate(45 -19 19)"/><ellipse cx="19" cy="19" rx="21" ry="30" transform="rotate(-45 19 19)"/>
+              </g><circle r="14" fill="#e8b66d"/>
+            </g><circle class="hit-area" r="58"/>
+          </g>
+          <g class="flower-hit" data-note="2" tabindex="0" role="button" aria-label="Открыть послание: желаю тебе счастья" transform="translate(315 125)">
+            <g class="flower-sway delay-two">
+              <g fill="url(#lilac)" stroke="#ae8ebf" stroke-width="1.4">
+                <ellipse cy="-24" rx="17" ry="29"/><ellipse cy="24" rx="17" ry="29"/><ellipse cx="-24" rx="29" ry="17"/><ellipse cx="24" rx="29" ry="17"/>
+                <ellipse cx="-17" cy="-17" rx="18" ry="27" transform="rotate(-45 -17 -17)"/><ellipse cx="17" cy="-17" rx="18" ry="27" transform="rotate(45 17 -17)"/><ellipse cx="-17" cy="17" rx="18" ry="27" transform="rotate(45 -17 17)"/><ellipse cx="17" cy="17" rx="18" ry="27" transform="rotate(-45 17 17)"/>
+              </g><circle r="12" fill="#e9c27e"/>
+            </g><circle class="hit-area" r="52"/>
+          </g>
+          <g class="flower-hit" data-note="3" tabindex="0" role="button" aria-label="Открыть послание: береги себя" transform="translate(170 275)">
+            <g class="flower-sway delay-two">
+              <g fill="#fffaf0" stroke="#e5cdb9" stroke-width="1.4">
+                <ellipse cy="-24" rx="15" ry="28"/><ellipse cy="24" rx="15" ry="28"/><ellipse cx="-24" rx="28" ry="15"/><ellipse cx="24" rx="28" ry="15"/>
+                <ellipse cx="-17" cy="-17" rx="17" ry="25" transform="rotate(-45 -17 -17)"/><ellipse cx="17" cy="-17" rx="17" ry="25" transform="rotate(45 17 -17)"/><ellipse cx="-17" cy="17" rx="17" ry="25" transform="rotate(45 -17 17)"/><ellipse cx="17" cy="17" rx="17" ry="25" transform="rotate(-45 17 17)"/>
+              </g><circle r="11" fill="#e9bd73"/>
+            </g><circle class="hit-area" r="50"/>
+          </g>
+          <g class="flower-hit" data-note="4" tabindex="0" role="button" aria-label="Открыть послание: пусть тебе всегда везёт" transform="translate(455 285)">
+            <g class="flower-sway delay-one">
+              <g fill="url(#pink)" stroke="#d88c9d" stroke-width="1.4">
+                <ellipse cy="-24" rx="17" ry="29"/><ellipse cy="24" rx="17" ry="29"/><ellipse cx="-24" rx="29" ry="17"/><ellipse cx="24" rx="29" ry="17"/>
+                <ellipse cx="-17" cy="-17" rx="18" ry="26" transform="rotate(-45 -17 -17)"/><ellipse cx="17" cy="-17" rx="18" ry="26" transform="rotate(45 17 -17)"/><ellipse cx="-17" cy="17" rx="18" ry="26" transform="rotate(45 -17 17)"/><ellipse cx="17" cy="17" rx="18" ry="26" transform="rotate(-45 17 17)"/>
+              </g><circle r="12" fill="#e9bd73"/>
+            </g><circle class="hit-area" r="52"/>
+          </g>
+          <!-- wrapping paper -->
+          <path d="M190 345 Q320 400 450 345 L405 555 Q320 590 235 555Z" fill="url(#paper)" stroke="#e3c9c1" stroke-width="2"/>
+          <path d="M190 345 Q320 415 450 345 L430 420 Q320 470 210 420Z" fill="#fffdf8" opacity=".8"/>
+          <path d="M235 555 Q320 580 405 555 L390 580 Q320 604 250 580Z" fill="#e5c9c1" opacity=".8"/>
+          <path d="M310 445 Q270 405 260 430 Q250 455 310 475 Q370 455 360 430 Q350 405 310 445Z" fill="url(#ribbon)"/>
+          <path d="M310 450 Q270 480 270 520 Q305 505 320 470 Q330 510 365 520 Q360 480 310 450Z" fill="#b86e83"/>
+          <path d="M310 445 Q295 410 280 410 Q275 430 310 455 Q345 430 340 410 Q325 410 310 445Z" fill="#d79aa4"/>
+          <text x="320" y="535" text-anchor="middle" fill="#a66c78" font-size="16" font-family="Georgia,serif" font-style="italic">с любовью, мамочка</text>
+        </svg>
+        <div class="sparkle sparkle-a">✧</div><div class="sparkle sparkle-b">✦</div><div class="sparkle sparkle-c">✧</div>
+      </div>
+      <div class="progress-area">
+        <p id="progressText">Открыто посланий: 0 из 5</p>
+        <div class="progress-track"><span id="progressFill"></span></div>
+        <p class="hint">Нажимай на цветочки — у каждого есть для тебя слова 💗</p>
+      </div>
+      <div class="note-card" id="noteCard" aria-live="polite">
+        <button class="close-note" id="closeNote" aria-label="Закрыть">×</button>
+        <span class="note-flower" id="noteFlower">✿</span>
+        <p class="eyebrow">маленькое признание</p>
+        <h3 id="noteTitle">Мамочка…</h3>
+        <p id="noteBody"></p>
+        <span class="note-heart">♡</span>
+      </div>
+      <div class="final-reveal" id="finalReveal">
+        <div class="final-stars">✧　♡　✧</div>
+        <p class="eyebrow">и ещё кое-что важное</p>
+        <h2>Если бы любовь<br>можно было подарить цветами,<br><em>я бы подарила тебе целый мир.</em></h2>
+        <p>Но пока пусть этот маленький букет напоминает тебе,<br>как сильно ты любима.</p>
+        <button class="primary-button" id="openLetter" type="button">Прочитать письмо <span>♡</span></button>
+      </div>
+    </section>
+
+    <section class="letter-screen screen" id="letterScreen">
+      <div class="letter-shell">
+        <div class="letter-top">✿　для тебя, мамочка　✿</div>
+        <div class="letter-paper">
+          <div class="letter-corner corner-one">❀</div><div class="letter-corner corner-two">✿</div>
+          <p class="eyebrow">самые важные слова</p>
+          <h2>Мамочка, <em>родная…</em></h2>
+          <div class="letter-text">
+            <p>Знаешь, иногда так трудно подобрать слова, чтобы рассказать, насколько ты дорога. И всё же я хочу, чтобы ты сегодня ещё раз почувствовала, как сильно я тебя люблю.</p>
+            <p>Спасибо тебе за твою заботу, терпение, тепло и за то, что ты есть. За тысячи больших и маленьких вещей, которые ты делаешь, часто даже не замечая этого. За поддержку, за доброту, за дом, в котором всегда есть частичка тебя.</p>
+            <p>Мне очень хочется, чтобы ты чаще улыбалась, находила время для себя и никогда не забывала: ты заслуживаешь столько же любви и заботы, сколько каждый день даришь другим.</p>
+            <p>Я желаю тебе самого крепкого здоровья, огромного счастья, душевного спокойствия и исполнения желаний — даже тех, о которых ты пока никому не рассказала. Пусть по жизни тебе всегда везёт, пусть рядом будут хорошие люди, а каждый новый день приносит что-нибудь радостное.</p>
+            <p>И, конечно, желаю тебе железных нервов, чтобы выдерживать всех нас — твою любимую, но временами совершенно невыносимую семейку! 😄</p>
+            <p>Пожалуйста, береги себя, мамочка. Ты у нас одна, и ты бесконечно ценна. Я очень хочу, чтобы впереди у тебя было ещё много счастливых лет, наполненных смехом, любовью, приятными неожиданностями и спокойствием.</p>
+            <p class="letter-last">Я тебя очень-очень люблю. С праздником, моя родная! ♡</p>
+          </div>
+          <div class="letter-sign">Крепко-крепко обнимаю <span>♡</span></div>
+          <div class="letter-bottom-flower">❀</div>
+        </div>
+        <button class="text-button" id="backToBouquet" type="button">← Вернуться к букету</button>
+      </div>
+      <p class="end-note">Этот букет никогда не завянет. Как и моя любовь к тебе.</p>
+    </section>
+  </main>
+  <footer>сделано с любовью и нежностью <span>♡</span></footer>
+  <script src="script.js"></script>
+</body>
+</html>
